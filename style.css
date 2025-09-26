@@ -1,0 +1,156 @@
+/* --- Global Styling --- */
+body {
+  font-family: 'Courier New', monospace;
+  color: #fff;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  background: url('breakingbad.png') no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* Overlay for greenish Breaking Bad vibe */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 40, 0, 0.7);
+  z-index: -1;
+}
+
+/* Header */
+header {
+  padding: 20px;
+  background: rgba(0,0,0,0.8);
+}
+
+header h1 {
+  font-size: 2.5rem;
+  color: #aaff88;
+  text-shadow: none; /* removed glow */
+}
+
+/* Meth icon size (no pulse on images now) */
+.icon {
+  width: 35px;
+  height: 35px;
+  vertical-align: middle;
+  margin: 0 5px;
+}
+
+/* Profile */
+.profile {
+  margin: 30px auto;
+  max-width: 700px;       /* increased from 500px */
+  padding: 20px;
+  border: 2px solid #9acd32;
+  border-radius: 10px;
+  border-width: 3px;
+  background: rgba(20, 40, 20, 0.8);
+  color: #eaffd4;
+  box-shadow: none;
+}
+
+.profile img {
+  width: 90%;             /* scaled larger */
+  max-width: 700px;       /* optional max width */
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.profile h2 {
+  font-size: 1.8rem;
+  margin: 10px 0;
+  color: #b2ff66;
+  text-shadow: none;  /* removed glow */
+}
+
+/* Meth shop */
+.meth-shop {
+  margin: 40px auto;
+  max-width: 600px;
+  padding: 20px;
+border: 2px solid #9acd32;
+  border-radius: 10px;
+  border-width: 3px;
+  background: rgba(20, 40, 20, 0.8);
+  box-shadow: none; /* removed glow */
+}
+
+.meth-item {
+  font-size: 1.2rem;
+  margin: 15px 0;
+  padding: 15px;
+  
+  border-radius: 8px;
+  background: rgba(0, 20, 0, 0.8);
+  box-shadow: none; /* removed glow */
+  color: #eaffd4;
+}
+
+/* Buy buttons with pulse effect */
+.buy-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 25px;
+  font-size: 1.2rem;
+  color: black;
+  background: #9acd32;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.3s;
+  animation: pulse-btn 2s infinite;
+}
+
+.buy-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px #66ff99;
+  background: #aaff88;
+}
+
+@keyframes pulse-btn {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* Footer */
+footer {
+  margin-top: 40px;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.85);
+  font-size: 0.9rem;
+  color: #bbb;
+}
+
+/* Remove old fixed side strips */
+/* --- Vertical Strips Below Header and Above Footer --- */
+.side-strip {
+  position: absolute;
+  top: 0;                   /* will be set dynamically by JS */
+  height: 0;                /* will be set dynamically by JS */
+  width: 10%;
+  z-index: 0;
+}
+
+.side-strip.left {
+  left: 0;
+}
+
+.side-strip.right {
+  right: 0;
+}
+
+
+/* Remove previous relative positioning from header/footer for strips */
+header, footer {
+  position: static;
+}
+
+.oo{
+    position: relative;
+    height: 100%;
+}
